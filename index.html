@@ -67,6 +67,8 @@ button{font-family:inherit;font-size:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--head:#5cc0ff}}
 :root[data-theme="dark"]{--head:#5cc0ff}
 .gear{border:0;background:none;color:var(--mut);opacity:.4;font-size:22px;padding:8px 18px}
+.it .ed{border:0;background:none;color:var(--mut);font-size:18px;padding:8px}
+.it .b{cursor:pointer}
 </style>
 </head>
 <body>
@@ -152,18 +154,20 @@ function drawTypes(){$("types").innerHTML=TYPES.map(t=>`<button class="chip${t==
 $("types").onclick=e=>{const b=e.target.closest(".chip");if(b){type=b.dataset.t;drawTypes()}};
 function tog(id){$(id).onclick=()=>$(id).classList.toggle("on")}
 tog("hPill");tog("pPill");
-let from="home",selDay=null;
-function openHead(dt){$("hDt").value=dt;type=TYPES[0];drawTypes();$("hPill").classList.add("on");show("fHead")}
-function openBp(dt){$("pDt").value=dt;$("sys").value=130;$("dia").value=90;$("pPill").classList.add("on");show("fBp")}
+let from="home",selDay=null,editId=null;
+function openHead(dt){editId=null;$("hSave").textContent="Зберегти";$("hDt").value=dt;type=TYPES[0];drawTypes();$("hPill").classList.add("on");show("fHead")}
+function openBp(dt){editId=null;$("pSave").textContent="Зберегти";$("pDt").value=dt;$("sys").value=130;$("dia").value=90;$("pPill").classList.add("on");show("fBp")}
 $("bHead").onclick=()=>{from="home";openHead(nowLocal())};
 $("bBp").onclick=()=>{from="home";openBp(nowLocal())};
 $("dHead").onclick=()=>{from="day";openHead(selDay+"T12:00")};
 $("dBp").onclick=()=>{from="day";openBp(selDay+"T12:00")};
-function back(){if(from==="day")showDay(selDay);else show("home")}
+function back(){editId=null;if(from==="day")showDay(selDay);else show("home")}
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>show("home"));
 document.querySelectorAll(".btns").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=$(g.dataset.t);i.value=Math.max(0,(parseInt(i.value)||0)+parseInt(b.dataset.d))});
-function add(o){const a=load();a.push(o);save(a)}
+function add(o){const a=load();
+  if(editId){const i=a.findIndex(x=>x.id===editId);if(i>=0){o.id=editId;a[i]=o}else a.push(o)}else a.push(o);
+  editId=null;if(from==="day")selDay=o.dt.slice(0,10);save(a)}
 $("hSave").onclick=()=>{add({id:Date.now(),k:"head",dt:$("hDt").value||nowLocal(),type,pill:$("hPill").classList.contains("on")});back()};
 $("pSave").onclick=()=>{add({id:Date.now(),k:"bp",dt:$("pDt").value||nowLocal(),sys:parseInt($("sys").value)||130,dia:parseInt($("dia").value)||90,pill:$("pPill").classList.contains("on")});back()};
 let armed=null,cur=new Date();cur.setDate(1);
@@ -195,10 +199,13 @@ function drawDay(){
   $("dList").innerHTML=es.length?es.map(e=>{
     const tm=new Date(e.dt).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"});
     const main=e.k==="head"?"Головний біль: "+e.type:`Тиск ${e.sys} / ${e.dia}`;
-    return `<div class="it"><span class="ic">${e.k==="head"?"🤕":"❤️"}</span><div class="b"><div>${main}</div><div class="s">${tm} · ${e.pill?"💊 таблетка":"без таблетки"}</div></div><button class="x${armed===e.id?" arm":""}" data-id="${e.id}">${armed===e.id?"Видалити?":"✕"}</button></div>`}).join(""):'<div class="empty">Записів немає</div>';
+    return `<div class="it"><span class="ic">${e.k==="head"?"🤕":"❤️"}</span><div class="b" data-ed="${e.id}"><div>${main}</div><div class="s">${tm} · ${e.pill?"💊 таблетка":"без таблетки"}</div></div><button class="ed" data-ed="${e.id}" aria-label="Редагувати">✎</button><button class="x${armed===e.id?" arm":""}" data-id="${e.id}">${armed===e.id?"Видалити?":"✕"}</button></div>`}).join(""):'<div class="empty">Записів немає</div>';
 }
-$("dList").onclick=e=>{const b=e.target.closest(".x");if(!b)return;const id=+b.dataset.id;
+$("dList").onclick=e=>{const ed=e.target.closest("[data-ed]");if(ed&&!e.target.closest(".x")){editEntry(+ed.dataset.ed);return}const b=e.target.closest(".x");if(!b)return;const id=+b.dataset.id;
   if(armed===id){save(load().filter(x=>x.id!==id));armed=null}else armed=id;drawDay()};
+function editEntry(id){const e=load().find(x=>x.id===id);if(!e)return;from="day";
+  if(e.k==="head"){openHead(e.dt);type=e.type||TYPES[0];drawTypes();$("hPill").classList.toggle("on",!!e.pill);editId=id;$("hSave").textContent="Зберегти зміни"}
+  else{openBp(e.dt);$("sys").value=e.sys;$("dia").value=e.dia;$("pPill").classList.toggle("on",!!e.pill);editId=id;$("pSave").textContent="Зберегти зміни"}}
 $("mPrev").onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
 $("mNext").onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
 $("grid").onclick=e=>{const b=e.target.closest("[data-k]");if(b)showDay(b.dataset.k)};
