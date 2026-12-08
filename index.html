@@ -69,6 +69,8 @@ button{font-family:inherit;font-size:16px}
 .gear{border:0;background:none;color:var(--mut);opacity:.4;font-size:22px;padding:8px 18px}
 .it .ed{border:0;background:none;color:var(--mut);font-size:18px;padding:8px}
 .it .b{cursor:pointer}
+.g button.bad{background:color-mix(in srgb,#e03131 50%,transparent)}
+.leg s.r{background:color-mix(in srgb,#e03131 50%,transparent)}
 </style>
 </head>
 <body>
@@ -87,7 +89,7 @@ button{font-family:inherit;font-size:16px}
     <div class="ch"><button id="mPrev" aria-label="Попередній місяць">‹</button><b id="mTitle"></b><button id="mNext" aria-label="Наступний місяць">›</button></div>
     <div class="g"><span class="w">Пн</span><span class="w">Вт</span><span class="w">Ср</span><span class="w">Чт</span><span class="w">Пт</span><span class="w">Сб</span><span class="w">Нд</span></div>
     <div class="g" id="grid"></div>
-    <div class="leg"><span><i class="dr"></i>біль голови</span><span><i class="db"></i>тиск</span><span><s></s>вже 2 таблетки від болю за 7 днів — третя не бажана</span></div>
+    <div class="leg"><span><i class="dr"></i>біль голови</span><span><i class="db"></i>тиск</span><span><s></s>вже 2 таблетки від болю за 7 днів — третя не бажана</span><span><s class="r"></s>таблетка в цей день була 3-ю чи більше</span></div>
   </div>
 <div style="text-align:center;margin-top:24px"><button class="gear" id="gear" aria-label="Резервна копія">⋯</button></div>
 </section>
@@ -120,6 +122,8 @@ button{font-family:inherit;font-size:16px}
   <h1>Головний біль</h1>
   <div class="card"><label class="t">Коли</label><input type="datetime-local" id="hDt"></div>
   <div class="card"><label class="t">Де болить</label><div class="row" id="types"></div></div>
+  <button class="pill" id="hPulse"><span>〰️ Пульсуючий біль</span><span class="sw"></span></button>
+  <div style="height:10px"></div>
   <button class="pill on" id="hPill"><span>💊 Прийняв таблетку</span><span class="sw"></span></button>
   <div style="height:12px"></div>
   <button class="save" id="hSave">Зберегти</button>
@@ -153,9 +157,9 @@ let type=TYPES[0];
 function drawTypes(){$("types").innerHTML=TYPES.map(t=>`<button class="chip${t===type?" sel":""}" data-t="${t}">${t}</button>`).join("")}
 $("types").onclick=e=>{const b=e.target.closest(".chip");if(b){type=b.dataset.t;drawTypes()}};
 function tog(id){$(id).onclick=()=>$(id).classList.toggle("on")}
-tog("hPill");tog("pPill");
+tog("hPill");tog("pPill");tog("hPulse");
 let from="home",selDay=null,editId=null;
-function openHead(dt){editId=null;$("hSave").textContent="Зберегти";$("hDt").value=dt;type=TYPES[0];drawTypes();$("hPill").classList.add("on");show("fHead")}
+function openHead(dt){editId=null;$("hSave").textContent="Зберегти";$("hPulse").classList.remove("on");$("hDt").value=dt;type=TYPES[0];drawTypes();$("hPill").classList.add("on");show("fHead")}
 function openBp(dt){editId=null;$("pSave").textContent="Зберегти";$("pDt").value=dt;$("sys").value=130;$("dia").value=90;$("pPill").classList.add("on");show("fBp")}
 $("bHead").onclick=()=>{from="home";openHead(nowLocal())};
 $("bBp").onclick=()=>{from="home";openBp(nowLocal())};
@@ -168,7 +172,7 @@ document.querySelectorAll(".btns").forEach(g=>g.onclick=e=>{const b=e.target.clo
 function add(o){const a=load();
   if(editId){const i=a.findIndex(x=>x.id===editId);if(i>=0){o.id=editId;a[i]=o}else a.push(o)}else a.push(o);
   editId=null;if(from==="day")selDay=o.dt.slice(0,10);save(a)}
-$("hSave").onclick=()=>{add({id:Date.now(),k:"head",dt:$("hDt").value||nowLocal(),type,pill:$("hPill").classList.contains("on")});back()};
+$("hSave").onclick=()=>{add({id:Date.now(),k:"head",dt:$("hDt").value||nowLocal(),type,pulse:$("hPulse").classList.contains("on"),pill:$("hPill").classList.contains("on")});back()};
 $("pSave").onclick=()=>{add({id:Date.now(),k:"bp",dt:$("pDt").value||nowLocal(),sys:parseInt($("sys").value)||130,dia:parseInt($("dia").value)||90,pill:$("pPill").classList.contains("on")});back()};
 let armed=null,cur=new Date();cur.setDate(1);
 const pad=n=>String(n).padStart(2,"0");
@@ -184,8 +188,8 @@ function render(){
   for(let i=0;i<first;i++)h+="<span></span>";
   for(let d=1;d<=days;d++){
     const k=key(y,m,d),es=a.filter(e=>e.dt.slice(0,10)===k);
-    const hd=es.some(e=>e.k==="head"),bp=es.some(e=>e.k==="bp");
-    h+=`<button data-k="${k}" class="${k===tk?"today ":""}${pills(a,k)>=2?"warn":""}">${d}<span class="dots">${hd?'<i class="dr"></i>':""}${bp?'<i class="db"></i>':""}</span></button>`;
+    const hd=es.some(e=>e.k==="head"),bp=es.some(e=>e.k==="bp"),hp=es.some(e=>e.k==="head"&&e.pill);
+    h+=`<button data-k="${k}" class="${k===tk?"today ":""}${hp&&pills(a,k)>2?"bad":pills(a,k)>=2?"warn":""}">${d}<span class="dots">${hd?'<i class="dr"></i>':""}${bp?'<i class="db"></i>':""}</span></button>`;
   }
   $("grid").innerHTML=h;
 }
@@ -198,13 +202,13 @@ function drawDay(){
   const es=a.filter(e=>e.dt.slice(0,10)===selDay).sort((x,y)=>x.dt.localeCompare(y.dt));
   $("dList").innerHTML=es.length?es.map(e=>{
     const tm=new Date(e.dt).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"});
-    const main=e.k==="head"?"Головний біль: "+e.type:`Тиск ${e.sys} / ${e.dia}`;
+    const main=e.k==="head"?"Головний біль: "+e.type+(e.pulse?", пульсуючий":""):`Тиск ${e.sys} / ${e.dia}`;
     return `<div class="it"><span class="ic">${e.k==="head"?"🤕":"❤️"}</span><div class="b" data-ed="${e.id}"><div>${main}</div><div class="s">${tm} · ${e.pill?"💊 таблетка":"без таблетки"}</div></div><button class="ed" data-ed="${e.id}" aria-label="Редагувати">✎</button><button class="x${armed===e.id?" arm":""}" data-id="${e.id}">${armed===e.id?"Видалити?":"✕"}</button></div>`}).join(""):'<div class="empty">Записів немає</div>';
 }
 $("dList").onclick=e=>{const ed=e.target.closest("[data-ed]");if(ed&&!e.target.closest(".x")){editEntry(+ed.dataset.ed);return}const b=e.target.closest(".x");if(!b)return;const id=+b.dataset.id;
   if(armed===id){save(load().filter(x=>x.id!==id));armed=null}else armed=id;drawDay()};
 function editEntry(id){const e=load().find(x=>x.id===id);if(!e)return;from="day";
-  if(e.k==="head"){openHead(e.dt);type=e.type||TYPES[0];drawTypes();$("hPill").classList.toggle("on",!!e.pill);editId=id;$("hSave").textContent="Зберегти зміни"}
+  if(e.k==="head"){openHead(e.dt);type=e.type||TYPES[0];drawTypes();$("hPulse").classList.toggle("on",!!e.pulse);$("hPill").classList.toggle("on",!!e.pill);editId=id;$("hSave").textContent="Зберегти зміни"}
   else{openBp(e.dt);$("sys").value=e.sys;$("dia").value=e.dia;$("pPill").classList.toggle("on",!!e.pill);editId=id;$("pSave").textContent="Зберегти зміни"}}
 $("mPrev").onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
 $("mNext").onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
