@@ -4,93 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2aa5e8">
+<meta name="theme-color" content="#0e0f13">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Нотатки: голова і тиск</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1c2430;--mut:#6b7686;--line:#e2e6ec;--head:#e8590c;--heart:#d6336c;--ok:#2f9e44;--on:#1c7ed6;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171d;--card:#1d232c;--tx:#eef1f5;--mut:#96a1b1;--line:#2c3440;--head:#ff8a4c;--heart:#ff6b9a;--ok:#51cf66;--on:#4dabf7;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#13171d;--card:#1d232c;--tx:#eef1f5;--mut:#96a1b1;--line:#2c3440;--head:#ff8a4c;--heart:#ff6b9a;--ok:#51cf66;--on:#4dabf7;color-scheme:dark}
+:root{--bg:#0e0f13;--card:#1a1c23;--control:#262933;--text:#f4f5f7;--muted:#9a9da8;--accent:#d4f53c;--on-accent:#14160a;--accent-2:#ff6fae;--on-accent-2:#2a0616;--warn-bg:#4a1f24;--warn-text:#ffd9dc;--bad-bg:#a52a36;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:520px;margin:0 auto;padding:16px}
-h1{font-size:20px;margin:4px 0 14px}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.big button{border:0;border-radius:20px;padding:22px 8px;background:var(--card);color:var(--tx);font:600 17px inherit;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.big button:active{transform:scale(.97)}
-.big svg{width:72px;height:72px}
-#bHead svg{color:var(--head)}#bBp svg{color:var(--heart)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.card{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-label.t{display:block;color:var(--mut);font-size:13px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
-input[type=datetime-local]{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
-.chip{flex:1 1 44%;padding:14px 8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--tx);font:500 16px inherit;text-align:center}
-.chip.sel{border-color:var(--head);background:color-mix(in srgb,var(--head) 15%,transparent);font-weight:700}
-.pill{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--tx);font:600 17px inherit}
-.pill .sw{width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:.15s}
-.pill .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s}
-.pill.on{border-color:var(--on)}.pill.on .sw{background:var(--on)}.pill.on .sw::after{left:25px}
-.save{width:100%;border:0;border-radius:16px;padding:18px;font:700 18px inherit;color:#fff;background:var(--ok);margin-top:4px}
-.back{background:none;border:0;color:var(--mut);font:inherit;padding:8px 0}
-.bp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bp .n{font-size:44px;font-weight:700;text-align:center;width:100%;border:0;background:transparent;color:var(--tx);padding:0;font-family:inherit}
-.bp .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.bp .btns button{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:600 15px inherit}
-.bp .cap{text-align:center;color:var(--mut);font-size:13px}
-.day{color:var(--mut);font-size:13px;margin:18px 4px 6px;text-transform:uppercase;letter-spacing:.04em}
-.it{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px}
-.it .ic{font-size:22px}.it .b{flex:1;min-width:0}.it .s{color:var(--mut);font-size:13px}
-.it .x{border:0;background:none;color:var(--mut);font:600 14px inherit;padding:8px}
-.it .x.arm{color:#fff;background:#e03131;border-radius:8px}
-.empty{color:var(--mut);text-align:center;padding:24px}
-button{font-family:inherit;font-size:16px}
-.cal{background:var(--card);border-radius:16px;padding:12px;margin-top:16px}
-.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.ch b{text-transform:capitalize}
-.ch button{border:0;background:var(--bg);color:var(--tx);border-radius:10px;width:44px;height:38px;font-size:20px}
-.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.g .w{color:var(--mut);font-size:12px;padding:2px 0}
-.g button{border:0;background:transparent;color:var(--tx);aspect-ratio:1;border-radius:10px;font:500 15px system-ui,sans-serif;position:relative;padding:0}
-.g button.today{outline:2px solid var(--on)}
-.g button.warn{background:color-mix(in srgb,#f59f00 40%,transparent)}
-.dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:3px}
-.dots i,.leg i{display:inline-block;width:7px;height:7px;border-radius:50%}
-.dr{background:var(--head)}.db{background:var(--heart)}
-.leg{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin-top:10px}
-.leg i{margin-right:4px}
-.leg s{display:inline-block;width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,#f59f00 40%,transparent);margin-right:4px;vertical-align:-2px}
-.note{background:color-mix(in srgb,#f59f00 25%,transparent);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.date{color:var(--muted);font-size:15px;margin:8px 0 4px}
+h1{font-size:28px;line-height:1.15;font-weight:800;margin:0 0 16px}
 .hide{display:none}
-:root{--head:#2aa5e8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--head:#5cc0ff}}
-:root[data-theme="dark"]{--head:#5cc0ff}
-.gear{border:0;background:none;color:var(--mut);opacity:.4;font-size:22px;padding:8px 18px}
-.it .ed{border:0;background:none;color:var(--mut);font-size:18px;padding:8px}
-.it .b{cursor:pointer}
-.g button.bad{background:color-mix(in srgb,#e03131 50%,transparent)}
-.leg s.r{background:color-mix(in srgb,#e03131 50%,transparent)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* головні плитки */
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big button{border:0;border-radius:24px;min-height:136px;padding:20px 16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;font-size:18px;font-weight:700;line-height:1.2}
+.big button:active{transform:scale(.98)}
+.big svg{width:40px;height:40px;flex:none}
+#bHead{background:var(--accent);color:var(--on-accent)}
+#bBp{background:var(--accent-2);color:var(--on-accent-2)}
+
+/* календар */
+.cal{background:var(--card);border-radius:24px;padding:16px;margin-top:16px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ch b{font-size:17px;text-transform:capitalize}
+.ch button{border:0;background:var(--control);color:var(--text);border-radius:14px;width:44px;height:44px;font-size:22px;line-height:1}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g .w{color:var(--muted);font-size:12px;padding:6px 0}
+.g button{border:0;background:transparent;color:var(--text);aspect-ratio:1;min-width:0;border-radius:12px;font-size:16px;font-weight:500;position:relative;padding:0}
+.g button.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.g button.warn{background:var(--warn-bg)}
+.g button.bad{background:var(--bad-bg);color:#fff;font-weight:700}
+.dots{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:3px}
+.dots i,.leg i{display:inline-block;width:6px;height:6px;border-radius:50%}
+.dr{background:var(--accent)}
+.db{background:var(--accent-2)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:16px 4px 0}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:8px;height:8px}
+.warnbox{background:var(--warn-bg);color:var(--warn-text);border-radius:20px;padding:16px;margin-top:16px;font-size:15px}
+.warnbox p{margin:0}
+.warnbox p+p{margin-top:8px}
+.sw2{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--bad-bg);margin-right:6px;vertical-align:-1px}
+.gear{border:0;background:none;color:var(--muted);opacity:.6;font-size:24px;min-width:44px;min-height:44px}
+
+/* форми */
+.back{background:none;border:0;color:var(--muted);padding:12px 0;min-height:44px}
+.card{background:var(--card);border-radius:24px;padding:16px;margin:16px 0}
+label.t{display:block;color:var(--muted);font-size:13px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+input[type=datetime-local],input[type=file]{width:100%;font:inherit;min-height:48px;padding:12px;border-radius:14px;border:0;background:var(--control);color:var(--text);color-scheme:dark}
+.chip{flex:1 1 44%;min-height:48px;padding:12px 8px;border-radius:14px;border:2px solid transparent;background:var(--control);color:var(--text);font-weight:500;text-align:center}
+.chip.sel{background:var(--accent);color:var(--on-accent);font-weight:700}
+.pill{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:12px 16px;border-radius:20px;border:0;background:var(--card);color:var(--text);font-size:17px;font-weight:600;text-align:left}
+.pill .sw{width:52px;height:30px;border-radius:15px;background:var(--control);position:relative;transition:.15s;flex:none}
+.pill .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:.15s}
+.pill.on .sw{background:var(--accent)}
+.pill.on .sw::after{left:25px;background:var(--on-accent)}
+#fBp .pill.on .sw{background:var(--accent-2)}
+#fBp .pill.on .sw::after{background:var(--on-accent-2)}
+.save{width:100%;min-height:56px;border:0;border-radius:20px;padding:16px;font-size:18px;font-weight:700;background:var(--accent);color:var(--on-accent);margin-top:4px}
+#pSave,#dBp{background:var(--accent-2);color:var(--on-accent-2)}
+#bkShare{background:var(--control);color:var(--text)}
+.bp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bp .n{font-size:44px;font-weight:700;text-align:center;width:100%;border:0;background:transparent;color:var(--text);padding:0;font-family:inherit}
+.bp .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bp .btns button{min-height:44px;border-radius:12px;border:0;background:var(--control);color:var(--text);font-weight:600}
+.bp .cap{text-align:center;color:var(--muted);font-size:13px}
+
+/* записи дня */
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 16px;margin-bottom:8px}
+.it .ic{font-size:22px}
+.it .b{flex:1;min-width:0;cursor:pointer}
+.it .s{color:var(--muted);font-size:13px}
+.it .ed,.it .x{border:0;background:none;color:var(--muted);min-width:44px;min-height:44px;font-size:18px}
+.it .x{font-size:15px;font-weight:600}
+.it .x.arm{color:#fff;background:var(--bad-bg);border-radius:12px;padding:0 12px}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.note{background:var(--warn-bg);color:var(--warn-text);border-radius:20px;padding:12px 16px;margin:0 0 16px;font-size:15px}
+
+/* оновлення і версія */
+#update{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;border:0;border-radius:20px;background:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#update[hidden]{display:none}
+#ver{display:block;text-align:center;color:var(--muted);font-size:12px;padding:0 16px 24px}
 </style>
 </head>
 <body>
 <main>
 <section id="home">
-  <h1>Нотатки</h1>
+  <p class="date" id="hDate"></p>
+  <h1>Як ви сьогодні?</h1>
   <div class="big">
     <button id="bHead" aria-label="Головний біль">
       <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 54V46C12 41 9 33 11 25 14 14 24 8 34 9 46 10 54 19 53 30c0 4-2 6-3 9l3 3-3 3v4c0 3-3 5-6 5H20z"/><path d="M33 16l-5 9h7l-5 9" stroke-width="3"/></svg>
       Болить голова</button>
     <button id="bBp" aria-label="Тиск">
-      <svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 56C14 43 7 33 7 22 7 14 13 8 21 8c5 0 9 3 11 7 2-4 6-7 11-7 8 0 14 6 14 14 0 11-7 21-25 34z"/></svg>
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 56C14 43 7 33 7 22 7 14 13 8 21 8c5 0 9 3 11 7 2-4 6-7 11-7 8 0 14 6 14 14 0 11-7 21-25 34z"/><path d="M15 32h10l4-9 6 17 4-8h10"/></svg>
       Тиск</button>
   </div>
   <div class="cal">
     <div class="ch"><button id="mPrev" aria-label="Попередній місяць">‹</button><b id="mTitle"></b><button id="mNext" aria-label="Наступний місяць">›</button></div>
     <div class="g"><span class="w">Пн</span><span class="w">Вт</span><span class="w">Ср</span><span class="w">Чт</span><span class="w">Пт</span><span class="w">Сб</span><span class="w">Нд</span></div>
     <div class="g" id="grid"></div>
-    <div class="leg"><span><i class="dr"></i>біль голови</span><span><i class="db"></i>тиск</span><span><s></s>вже 2 таблетки від болю за 7 днів — третя не бажана</span><span><s class="r"></s>таблетка в цей день була 3-ю чи більше</span></div>
   </div>
+  <div class="leg"><span><i class="dr"></i>біль голови</span><span><i class="db"></i>тиск</span></div>
+  <div class="warnbox"><p>Виділені дні: вже 2 таблетки від болю за 7 днів, третя не бажана.</p><p><span class="sw2"></span>Яскраво-червоні: таблетка була 3-ю чи більше за 7 днів.</p></div>
 <div style="text-align:center;margin-top:24px"><button class="gear" id="gear" aria-label="Резервна копія">⋯</button></div>
 </section>
 
@@ -99,7 +121,7 @@ button{font-family:inherit;font-size:16px}
   <h1>Резервна копія</h1>
   <div class="card">
     <button class="save" id="bkSave" style="margin:0 0 10px">Зберегти копію</button>
-    <button class="save" id="bkShare" style="margin:0;background:var(--on)">Поділитися копією (Drive, пошта…)</button>
+    <button class="save" id="bkShare" style="margin:0">Поділитися копією (Drive, пошта…)</button>
   </div>
   <div class="card"><label class="t">Відновити з копії</label>
     <input type="file" id="bkLoad" accept=".json,application/json">
@@ -112,7 +134,7 @@ button{font-family:inherit;font-size:16px}
   <button class="back" data-home>← Календар</button>
   <h1 id="dTitle"></h1>
   <div id="dNote"></div>
-  <div class="row"><button class="save" id="dHead" style="flex:1;width:auto;background:var(--head)">+ Біль голови</button><button class="save" id="dBp" style="flex:1;width:auto;background:var(--heart)">+ Тиск</button></div>
+  <div class="row"><button class="save" id="dHead" style="flex:1;width:auto">+ Біль голови</button><button class="save" id="dBp" style="flex:1;width:auto">+ Тиск</button></div>
   <div style="height:12px"></div>
   <div id="dList"></div>
 </section>
@@ -144,6 +166,8 @@ button{font-family:inherit;font-size:16px}
   <button class="save" id="pSave">Зберегти</button>
 </section>
 </main>
+<button id="update" hidden onclick="location.reload()">Є нова версія. Оновити</button>
+<small id="ver"></small>
 <script>
 const KEY="healthnotes:v1";
 const TYPES=["Уся голова","Спереду","Ззаду","Зліва","Справа","З обох боків"];
@@ -181,8 +205,9 @@ const dn=k=>{const p=k.split("-").map(Number);return Date.UTC(p[0],p[1]-1,p[2])/
 // кількість прийомів таблетки від болю голови за 7 днів, що закінчуються в день k
 function pills(a,k){const n=dn(k);return a.filter(e=>e.k==="head"&&e.pill&&dn(e.dt.slice(0,10))>=n-6&&dn(e.dt.slice(0,10))<=n).length}
 function render(){
+  const dd=new Date().toLocaleDateString("uk-UA",{weekday:"long",day:"numeric",month:"long"});$("hDate").textContent=dd.charAt(0).toUpperCase()+dd.slice(1);
   const a=load(),y=cur.getFullYear(),m=cur.getMonth(),t=new Date(),tk=key(t.getFullYear(),t.getMonth(),t.getDate());
-  $("mTitle").textContent=cur.toLocaleDateString("uk-UA",{month:"long",year:"numeric"});
+  $("mTitle").textContent=cur.toLocaleDateString("uk-UA",{month:"long",year:"numeric"}).replace(/\s*р\.?$/,"");
   const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
   let h="";
   for(let i=0;i<first;i++)h+="<span></span>";
@@ -220,7 +245,16 @@ $("bkSave").onclick=()=>{const f=backupFile(),u=URL.createObjectURL(f),a=documen
 $("bkShare").onclick=async()=>{const f=backupFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Копія нотаток"})}else $("setMsg").textContent="Поділитися файлом тут не вдається, скористайтеся «Зберегти копію»"}catch(e){}};
 $("bkLoad").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),it=Array.isArray(j)?j:j.items;if(!Array.isArray(it))throw 0;const a=load(),ids=new Set(a.map(x=>x.id));let n=0;for(const x of it){if(x&&x.id&&x.dt&&(x.k==="head"||x.k==="bp")&&!ids.has(x.id)){a.push(x);ids.add(x.id);n++}}save(a);$("setMsg").textContent="Додано записів: "+n+" (усього "+a.length+")"}catch(err){$("setMsg").textContent="Не вдалося прочитати файл"}e.target.value=""};r.readAsText(f)};
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+const APP="healthnotes",verN=x=>parseInt(x.slice(APP.length+2))||0;
+function showVersion(){if(!window.caches)return;caches.keys().then(k=>{const v=k.filter(x=>x.startsWith(APP+"-v")).sort((a,b)=>verN(a)-verN(b)).pop();if(v)$("ver").textContent="Версія "+verN(v)})}
+if("serviceWorker" in navigator){
+  let had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)$("update").hidden=false;had=true;showVersion()});
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})});
+  }).catch(()=>{});
+  showVersion();
+}
 </script>
 </body>
 </html>
