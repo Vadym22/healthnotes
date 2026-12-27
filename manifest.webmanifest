@@ -1,6 +1,6 @@
 {
- "name": "Нотатки: голова і тиск",
- "short_name": "Нотатки",
+ "name": "HP Log",
+ "short_name": "HP Log",
  "lang": "uk",
  "start_url": "./",
  "scope": "./",
