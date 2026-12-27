@@ -33,7 +33,7 @@ h1{font-size:28px;line-height:1.15;font-weight:800;margin:0 0 16px}
 .cal{background:var(--card);border-radius:24px;padding:16px;margin-top:16px}
 .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .ch b{font-size:17px;text-transform:capitalize}
-.ch button{border:0;background:var(--control);color:var(--text);border-radius:14px;width:44px;height:44px;font-size:22px;line-height:1}
+.ch button{border:0;background:var(--bg);color:var(--text);border-radius:14px;width:44px;height:44px;font-size:22px;line-height:1}
 .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .g .w{color:var(--muted);font-size:12px;padding:6px 0}
 .g button{border:0;background:transparent;color:var(--text);aspect-ratio:1;min-width:0;border-radius:12px;font-size:16px;font-weight:500;position:relative;padding:0}
@@ -44,13 +44,10 @@ h1{font-size:28px;line-height:1.15;font-weight:800;margin:0 0 16px}
 .dots i,.leg i{display:inline-block;width:6px;height:6px;border-radius:50%}
 .dr{background:var(--accent)}
 .db{background:var(--accent-2)}
+.dx{background:var(--bad-bg)}
 .leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:16px 4px 0}
 .leg span{display:flex;align-items:center;gap:6px}
 .leg i{width:8px;height:8px}
-.warnbox{background:var(--warn-bg);color:var(--warn-text);border-radius:20px;padding:16px;margin-top:16px;font-size:15px}
-.warnbox p{margin:0}
-.warnbox p+p{margin-top:8px}
-.sw2{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--bad-bg);margin-right:6px;vertical-align:-1px}
 .gear{border:0;background:none;color:var(--muted);opacity:.6;font-size:24px;min-width:44px;min-height:44px}
 
 /* форми */
@@ -111,8 +108,7 @@ input[type=datetime-local],input[type=file]{width:100%;font:inherit;min-height:4
     <div class="g"><span class="w">Пн</span><span class="w">Вт</span><span class="w">Ср</span><span class="w">Чт</span><span class="w">Пт</span><span class="w">Сб</span><span class="w">Нд</span></div>
     <div class="g" id="grid"></div>
   </div>
-  <div class="leg"><span><i class="dr"></i>біль голови</span><span><i class="db"></i>тиск</span></div>
-  <div class="warnbox"><p>Виділені дні: вже 2 таблетки від болю за 7 днів, третя не бажана.</p><p><span class="sw2"></span>Яскраво-червоні: таблетка була 3-ю чи більше за 7 днів.</p></div>
+  <div class="leg"><span><i class="dr"></i>біль голови</span><span><i class="db"></i>тиск</span><span><i class="dx"></i>3 таблетка</span></div>
 <div style="text-align:center;margin-top:24px"><button class="gear" id="gear" aria-label="Резервна копія">⋯</button></div>
 </section>
 
