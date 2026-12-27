@@ -1,5 +1,5 @@
 const APP="healthnotes";
-const VERSION="9"; // збільшувати при КОЖНІЙ зміні будь-якого файлу
+const VERSION="10"; // збільшувати при КОЖНІЙ зміні будь-якого файлу
 const C=APP+"-v"+VERSION;
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 const URLS=FILES.map(f=>new URL(f,self.registration.scope).href);
